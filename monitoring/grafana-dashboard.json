@@ -1,0 +1,61 @@
+{
+  "title": "algotrade",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Equity",
+      "targets": [
+        { "expr": "algotrade_equity", "legendFormat": "{{strategy}}" }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Total PnL",
+      "targets": [
+        { "expr": "algotrade_pnl_total", "legendFormat": "{{strategy}}" }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Open positions",
+      "targets": [{ "expr": "sum(algotrade_open_positions)" }],
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 8 }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Fills (1h)",
+      "targets": [{ "expr": "sum(increase(algotrade_fills_total[1h]))" }],
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 8 }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Order latency p95 (s)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(algotrade_order_latency_seconds_bucket[5m])) by (le))"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Errors / min",
+      "targets": [
+        { "expr": "sum(rate(algotrade_errors_total[1m])) by (source)", "legendFormat": "{{source}}" }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 }
+    }
+  ]
+}

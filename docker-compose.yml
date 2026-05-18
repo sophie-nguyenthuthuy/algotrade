@@ -1,0 +1,40 @@
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: algotrade-prometheus
+    ports: ["9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: algotrade-grafana
+    ports: ["3000:3000"]
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on: [prometheus]
+
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    container_name: algotrade-postgres
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_USER: algotrade
+      POSTGRES_PASSWORD: algotrade
+      POSTGRES_DB: algotrade
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U algotrade -d algotrade"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  grafana-data:
+  postgres-data:

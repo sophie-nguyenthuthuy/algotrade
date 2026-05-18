@@ -1,0 +1,18 @@
+momentum:
+  fast: 20
+  slow: 50
+  allow_short: false
+
+mean_reversion:
+  lookback: 20
+  entry_z: 1.5
+  exit_z: 0.25
+
+breakout:
+  entry: 20
+  exit: 10
+
+pairs:
+  lookback: 60
+  entry_z: 2.0
+  exit_z: 0.5
